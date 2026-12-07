@@ -65,3 +65,32 @@
 /* V10 */
 .fillIn{width:100%;margin:10px 0;padding:14px;font:inherit;font-size:1.1rem;border:2px solid #1b7f5c;border-radius:12px}
 .blank{border-bottom:3px solid #1b7f5c;padding:0 12px}.hint{opacity:.75;margin:6px 0}
+
+/* Perbaikan tombol logout RAWALAB */
+.top nav {
+    flex-wrap: wrap;
+}
+
+.top nav form {
+    display: inline-flex !important;
+    flex-shrink: 0;
+}
+
+.top nav form button {
+    white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+    .top {
+        height: auto;
+        min-height: 66px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .top nav {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+}

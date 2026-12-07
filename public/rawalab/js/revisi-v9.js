@@ -25,9 +25,15 @@
     $('stageMulai').querySelector('.sectionHead p').textContent =
         'Isi namamu, simpan, lalu tekan “Lanjut ke Pre-test”.';
 
-    // Menu navigasi
+    // Menu navigasi: Sumber + Keluar
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
+
     document.querySelector('header nav').innerHTML =
-        '<a href="#" id="navSrc">📖 Sumber</a>';
+        '<a href="#" id="navSrc">📖 Sumber</a>' +
+        '<form method="POST" action="/logout" style="display:inline">' +
+        '<input type="hidden" name="_token" value="' + csrfToken + '">' +
+        '<button type="submit" class="navbtn">Keluar</button>' +
+        '</form>';
 
     localStorage.removeItem('rawalab_guru');
 
@@ -147,7 +153,6 @@
         const figure = document.createElement('figure');
         figure.className = 'foto';
 
-        // Pengaturan agar foto tampil UTUH
         figure.style.width = '100%';
         figure.style.maxWidth = '100%';
         figure.style.margin = '16px 0';
